@@ -1,0 +1,450 @@
+:root,
+:root.dark-theme {
+  --back-color: #031927;
+  --fore-color: #eee;
+  --active-color: #34d1d1;
+  --active-dark-color: #0ca9a9;
+  --border-color: #1a3a47;
+  --card-bg: #0a2635;
+  color-scheme: dark;
+}
+
+:root.light-theme {
+  --back-color: #ffffff;
+  --fore-color: #2c3e50;
+  --active-color: #0d6efd;
+  --active-dark-color: #0b5ed7;
+  --border-color: #dee2e6;
+  --card-bg: #f8f9fa;
+  color-scheme: light;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--back-color);
+  color: var(--fore-color);
+}
+
+/* Global Text Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--fore-color);
+}
+
+p, span, div, a, li {
+  color: var(--fore-color);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--back-color);
+  opacity: 0.9;
+  font-size: 1.2rem;
+  color: var(--fore-color);
+  z-index: 999;
+}
+
+/* Bootstrap Navbar Customization */
+nav.navbar {
+  background-color: var(--card-bg) !important;
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+}
+
+nav.navbar .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--active-color) !important;
+  transition: color 0.3s ease;
+}
+
+nav.navbar .navbar-brand:hover {
+  color: var(--active-dark-color) !important;
+}
+
+nav.navbar .nav-link {
+  color: var(--fore-color) !important;
+  transition: all 0.3s ease;
+  margin: 0 0.5rem;
+}
+
+nav.navbar .nav-link:hover {
+  color: var(--active-color) !important;
+}
+
+nav.navbar .btn {
+  border-color: var(--fore-color);
+  color: var(--fore-color);
+  transition: all 0.3s ease;
+}
+
+nav.navbar .btn:hover {
+  border-color: var(--active-color);
+  color: var(--active-color);
+  background-color: transparent;
+}
+
+/* Bootstrap Card Customization */
+.card {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--fore-color) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.card h4,
+.card h5,
+.card h6 {
+  color: var(--fore-color);
+}
+
+.card p {
+  color: var(--fore-color);
+}
+
+:root.dark-theme .card p {
+  opacity: 0.8;
+}
+
+:root.light-theme .card p {
+  opacity: 1;
+}
+
+/* Bootstrap Form Controls */
+.form-control,
+.form-select {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--fore-color) !important;
+}
+
+.form-control::placeholder {
+  color: var(--fore-color);
+  opacity: 0.5;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--card-bg) !important;
+  border-color: var(--active-color) !important;
+  color: var(--fore-color) !important;
+  box-shadow: 0 0 0 0.25rem rgba(52, 209, 209, 0.25);
+}
+
+.form-label {
+  color: var(--fore-color);
+}
+
+/* Bootstrap Button Customization */
+.btn-primary {
+  background-color: var(--active-color) !important;
+  border-color: var(--active-color) !important;
+  color: #031927 !important;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--active-dark-color) !important;
+  border-color: var(--active-dark-color) !important;
+}
+
+.btn-primary:active,
+.btn-primary.active {
+  background-color: var(--active-dark-color) !important;
+  border-color: var(--active-dark-color) !important;
+}
+
+.btn-outline-secondary {
+  color: var(--fore-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--back-color);
+  border-color: var(--active-color) !important;
+  color: var(--active-color) !important;
+}
+
+:root.dark-theme .btn-outline-secondary:hover {
+  background-color: rgba(52, 209, 209, 0.1) !important;
+}
+
+:root.light-theme .btn-outline-secondary:hover {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+.btn-outline-primary {
+  color: var(--active-color) !important;
+  border-color: var(--active-color) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--active-color) !important;
+  border-color: var(--active-color) !important;
+  color: #031927 !important;
+}
+
+.btn-link {
+  color: var(--active-color) !important;
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  color: var(--active-dark-color) !important;
+  text-decoration: underline;
+}
+
+/* Bootstrap Table Customization */
+.table {
+  color: var(--fore-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+.table thead {
+  border-color: var(--border-color);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: var(--back-color);
+}
+
+:root.dark-theme .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(52, 209, 209, 0.05);
+}
+
+:root.light-theme .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(13, 110, 253, 0.03);
+}
+
+.table-striped > tbody > tr:hover {
+  background-color: rgba(52, 209, 209, 0.1);
+}
+
+:root.light-theme .table-striped > tbody > tr:hover {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.table th {
+  color: var(--active-color);
+  border-color: var(--border-color);
+}
+
+.table td {
+  border-color: var(--border-color);
+  color: var(--fore-color);
+}
+
+/* Bootstrap Alert Customization */
+.alert {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--fore-color) !important;
+}
+
+.alert-danger {
+  background-color: rgba(255, 107, 107, 0.1) !important;
+  border-color: rgba(255, 107, 107, 0.3) !important;
+  color: #ff6b6b !important;
+}
+
+.alert-success {
+  background-color: rgba(52, 209, 209, 0.1) !important;
+  border-color: rgba(52, 209, 209, 0.3) !important;
+  color: var(--active-color) !important;
+}
+
+.alert-warning {
+  background-color: rgba(255, 193, 7, 0.1) !important;
+  border-color: rgba(255, 193, 7, 0.3) !important;
+  color: #ffc107 !important;
+}
+
+.alert-info {
+  background-color: rgba(52, 209, 209, 0.1) !important;
+  border-color: rgba(52, 209, 209, 0.3) !important;
+  color: var(--active-color) !important;
+}
+
+.alert-close-btn {
+  color: var(--fore-color);
+}
+
+/* Bootstrap Modal Customization */
+.modal-content {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--fore-color) !important;
+}
+
+.modal-header {
+  border-color: var(--border-color) !important;
+}
+
+.modal-footer {
+  border-color: var(--border-color) !important;
+}
+
+.btn-close {
+  filter: brightness(0.8) invert(1);
+}
+
+/* Bootstrap List Group */
+.list-group {
+  border-color: var(--border-color) !important;
+}
+
+.list-group-item {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--fore-color) !important;
+}
+
+.list-group-item:hover {
+  background-color: var(--back-color);
+}
+
+:root.dark-theme .list-group-item:hover {
+  background-color: rgba(52, 209, 209, 0.1) !important;
+}
+
+:root.light-theme .list-group-item:hover {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+.list-group-item.active {
+  background-color: var(--active-color) !important;
+  border-color: var(--active-color) !important;
+  color: #031927 !important;
+}
+
+/* Bootstrap Progress Bar */
+.progress {
+  background-color: var(--border-color) !important;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.progress-bar {
+  background-color: var(--active-color) !important;
+}
+
+/* Bootstrap Pagination */
+.pagination .page-link {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--fore-color);
+}
+
+.pagination .page-link:hover {
+  background-color: var(--back-color);
+  border-color: var(--active-color);
+  color: var(--active-color);
+}
+
+:root.dark-theme .pagination .page-link:hover {
+  background-color: rgba(52, 209, 209, 0.1);
+}
+
+:root.light-theme .pagination .page-link:hover {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--active-color);
+  border-color: var(--active-color);
+  color: #031927;
+}
+
+/* Utility Classes */
+.text-muted {
+  color: var(--fore-color) !important;
+}
+
+:root.dark-theme .text-muted {
+  opacity: 0.6;
+}
+
+:root.light-theme .text-muted {
+  opacity: 0.75;
+  color: #555555 !important;
+}
+
+.text-danger {
+  color: #ff6b6b !important;
+}
+
+.text-success {
+  color: var(--active-color) !important;
+}
+
+.text-warning {
+  color: #ffc107 !important;
+}
+
+.text-info {
+  color: var(--active-color) !important;
+}
+
+/* Bootstrap Container and Row */
+.container {
+  color: var(--fore-color);
+}
+
+.row {
+  margin: 0;
+}
+
+.col {
+  color: var(--fore-color);
+}
+
+/* Bootstrap Badge */
+.badge {
+  color: #fff !important;
+}
+
+.badge.bg-success {
+  background-color: var(--active-color) !important;
+}
+
+.badge.bg-secondary {
+  background-color: #6c757d !important;
+}
+
+.badge.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+/* Shadow Customization */
+.shadow-sm {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3) !important;
+}
+
+.shadow {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  nav.navbar .nav-link {
+    margin: 0.25rem 0;
+  }
+}
+
+
